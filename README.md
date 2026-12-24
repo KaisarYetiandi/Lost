@@ -8,7 +8,7 @@
 [![Python](https://img.shields.io/badge/Python-3.9%2B-3776AB?logo=python&logoColor=white)](https://www.python.org/)
 [![License](https://img.shields.io/badge/License-MIT-6E40C9)](LICENSE)
 [![Version](https://img.shields.io/badge/Version-3.0.0-7E22CE)](#)
-[![GitHub Stars](https://img.shields.io/github/stars/<username>/LostFuzzer?style=social)](https://github.com/<username>/LostFuzzer)
+[![GitHub Stars](https://img.shields.io/github/stars/KaisarYetiandi/Lost?style=social)](https://github.com/KaisarYetiandi/Lost)
 
 **All-in-One** automated recon-to-report pipeline with an interactive terminal menu & Telegram Bot control.
 
