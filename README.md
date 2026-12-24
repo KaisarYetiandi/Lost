@@ -339,13 +339,7 @@ LostFuzzer dibuat **khusus untuk tujuan edukasi dan pengujian keamanan yang sah 
 - Penulis **tidak bertanggung jawab** atas segala bentuk penyalahgunaan tool ini.
 - **Dilarang** menggunakan tool ini terhadap sistem/domain yang **tidak Anda miliki izin resminya**.
 - Selalu patuhi *scope* dan *rules of engagement* program bug bounty/pentest yang Anda ikuti.
-- Gunakan dengan bijak dan bertanggung jawab.
-
----
-
-## 📄 Lisensi
-
-Didistribusikan di bawah **Lisensi MIT**. Lihat berkas `LICENSE` untuk detail lengkap.
+- Gunakan dengan bijak dan bertanggung jawab. 
 
 ---
 
