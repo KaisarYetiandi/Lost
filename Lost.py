@@ -83,7 +83,7 @@ class Config:
     output_dir: str = "recon"  
     config_file: str = "config.yaml"
     checkpoint_file: str = ".checkpoint"
-    chaos_api_key: str = "39ecd114-f3c8-4551-89c0-e6f0ac30577a"  
+    chaos_api_key: str = ""  
     telegram_token: str = ""
     telegram_chat_id: str = ""
     
