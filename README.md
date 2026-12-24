@@ -1,148 +1,357 @@
 <div align="center">
 
- ![KaisarYetiandi](https://raw.githubusercontent.com/KaisarYetiandi/Lost/refs/heads/main/LostFuz.jpg)
- 
-  <h1>LostFuzzer</h1>
-  
-  **Advanced Bug Bounty Automation & Web Security Testing Framework**
+# LostFuzzer
 
-  [![Python](https://img.shields.io/badge/Python-3.8%2B-blue.svg)](https://www.python.org/)
-  [![License](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
-  [![Version](https://img.shields.io/badge/Version-1.0.0-purple.svg)](https://github.com/KaisarYetiandi/Lost)
-  [![Stars](https://img.shields.io/github/stars/KaisarYetiandi/Lost?style=social)](https://github.com/KaisarYetiandi/Lost)
+---
 
-  **All-in-One** automated penetration testing toolkit with a beautiful TUI interface.
+### Automated DAST & Bug Bounty Recon Pipeline
+
+[![Python](https://img.shields.io/badge/Python-3.9%2B-3776AB?logo=python&logoColor=white)](https://www.python.org/)
+[![License](https://img.shields.io/badge/License-MIT-6E40C9)](LICENSE)
+[![Version](https://img.shields.io/badge/Version-3.0.0-7E22CE)](#)
+[![GitHub Stars](https://img.shields.io/github/stars/<username>/LostFuzzer?style=social)](https://github.com/<username>/LostFuzzer)
+
+**All-in-One** automated recon-to-report pipeline with an interactive terminal menu & Telegram Bot control.
 
 </div>
 
 ---
 
-**What is LostFuzzer?** LostFuzzer is a tool I built to automate the boring parts of bug bounty and web pentesting. Instead of running 20 different tools manually, LostFuzzer puts everything in one place with a simple TUI menu. Just pick your target, choose a module, and let it run.
+**Apa itu LostFuzzer?** LostFuzzer adalah tool yang saya bangun untuk mengotomasi bagian membosankan dari bug bounty dan web pentesting. Daripada menjalankan belasan tool satu per satu secara manual, LostFuzzer merangkainya jadi satu pipeline sekuensial 11 langkah — cukup masukkan domain target, pilih modul (atau jalankan full auto scan), dan biarkan berjalan sendiri.
 
-It handles recon, crawling, fuzzing, vulnerability scanning, and reporting. Basically everything you need from start to finish.
-
----
-**Features**
-
-### 🎮 Beautiful Interactive Terminal UI
-- **Keyboard Navigation** — Intuitive navigation with up/down arrow keys
-- **Rich Terminal UI** — Color-coded output, progress indicators, formatted tables
-- **Real-time Status** — Live tool execution status updates
-- **Findings Browser** — In-terminal vulnerability review with severity coloring
-- **Resume Support** — Checkpoint-based scan resumption for large engagements
-
-### 🔍 Reconnaissance
-- **Subdomain Discovery** — Recursive subdomain enumeration using Subfinder with multiple sources
-- **Live Host Probing** — HTTP/HTTPS service detection with Httpx (status codes, titles, technologies, IPs)
-- **Port Scanning** — Fast TCP port scanning via Naabu with smart protocol detection
-- **SSL/TLS Analysis** — Certificate transparency, SAN enumeration, expiry checks with Tlsx
-- **ASN Mapping** — Autonomous System Number discovery and IP range expansion
-- **CDN Detection** — Content Delivery Network identification and bypass assessment
-
-### 🕷️ Crawling & URL Harvesting
-- **Historical URL Collection** — Wayback Machine + AlienVault OTX + CommonCrawl via Gau & Waybackurls
-- **Deep Crawling** — JavaScript-aware crawling with Katana (SPA support, JS rendering)
-- **Link Discovery** — Endpoint and hidden path extraction with xnLinkFinder
-- **Parameter Mining** — Automated parameter discovery via ParamSpider with injectable parameter classification
-- **URL Deduplication** — Intelligent URL normalization and filtering with Uro
-- **JavaScript Analysis** — JS file extraction, endpoint discovery, and secret scanning
-
-### 🗂️ Content Discovery
-- **Directory Fuzzing** — High-performance fuzzing with Ffuf (auto-calibration, JSON output)
-- **Directory Bruteforce** — Recursive content discovery with Feroxbuster and Dirsearch
-- **Wordlist Support** — SecLists integration with customizable wordlists (raft-medium, common, directory-list)
-
-### 🔐 Vulnerability Scanning
-- **XSS Detection** — Reflected/DOM XSS via Dalfox + XSStrike + Nuclei templates
-- **SQL Injection** — Automated detection with SQLMap (tamper scripts, evasion techniques)
-- **SSRF** — Server-Side Request Forgery detection with Nuclei DAST
-- **LFI/Path Traversal** — Local File Inclusion and directory traversal testing
-- **Open Redirect** — URL redirection vulnerability scanning
-- **CORS Misconfiguration** — Cross-Origin Resource Sharing policy analysis
-- **Subdomain Takeover** — DNS-based takeover detection with Subzy
-- **JWT Attacks** — JSON Web Token analysis, algorithm confusion, key cracking
-- **GraphQL** — Introspection query detection and endpoint discovery
-- **CRLF Injection** — HTTP header injection testing
-- **Nuclei Full Scan** — 5000+ templates covering CVEs, misconfigurations, and exposures
-
-### 🔑 Secret Detection
-- **API Key Scanning** — Regex-based secret extraction from JavaScript files
-- **Credential Leaks** — Git history, file system scanning with TruffleHog
-- **SecretFinder** — API keys, tokens, passwords in JS endpoints
-
-### 📸 Visual Recon
-- **Screenshots** — Automated webpage screenshots via GoWitness
-- **Visual Gallery** — Organized screenshot directory for quick manual review
-
-### 📊 Reporting
-- **HTML Report** — Beautiful, dark-themed responsive HTML report with statistics and findings
-- **JSON Export** — Machine-readable JSON output for integration with other tools
-- **SQLite Database** — Persistent findings storage with scan history
-- **Telegram Notifications** — Real-time alerts for scan completion and critical vulnerabilities
+Tool ini menangani subdomain enumeration, live host detection, crawling, klasifikasi URL per bug class, JS secret scanning, vulnerability scanning (Nuclei), subdomain takeover check, source leak quick wins, DNS/TLS audit, hingga laporan HTML — mulai dari awal sampai selesai dalam satu alur.
 
 ---
 
-## 🛠️ Integrated Tools
+## 📑 Daftar Isi
 
-| Category | Tools |
-|----------|-------|
-| **Subdomain Enumeration** | Subfinder, ASNMap |
-| **Port Scanning** | Naabu |
-| **HTTP Probing** | Httpx |
-| **SSL/TLS** | Tlsx |
-| **CDN Detection** | CdnCheck |
-| **URL Harvesting** | Gau, Waybackurls, Katana, xnLinkFinder |
-| **Parameter Discovery** | ParamSpider, Uro |
-| **Content Discovery** | Ffuf, Feroxbuster, Dirsearch |
-| **XSS** | Dalfox, XSStrike, Nuclei |
-| **SQL Injection** | SQLMap, Nuclei |
-| **SSRF** | Nuclei (DAST) |
-| **LFI** | Nuclei (DAST) |
-| **CORS** | Corsy, Nuclei |
-| **Subdomain Takeover** | Subzy, Nuclei |
-| **JWT** | jwt-tool, Nuclei |
-| **CRLF** | CRLFuzz |
-| **Secret Scanning** | SecretFinder, TruffleHog |
-| **Screenshots** | GoWitness |
-| **Vulnerability Scanning** | Nuclei (5000+ templates) |
-| **Reporting** | Custom HTML/JSON/SQLite |
+- [Fitur Utama](#-fitur-utama)
+- [Arsitektur Pipeline](#-arsitektur-pipeline)
+- [Prasyarat](#-prasyarat)
+- [Instalasi](#-instalasi)
+- [Konfigurasi](#-konfigurasi)
+- [Cara Penggunaan](#-cara-penggunaan)
+- [Menu Interaktif](#-menu-interaktif)
+- [Mode Telegram Bot](#-mode-telegram-bot)
+- [Struktur Output](#-struktur-output)
+- [Troubleshooting](#-troubleshooting)
+- [Disclaimer & Legal](#-disclaimer--legal)
+- [Lisensi](#-lisensi)
 
 ---
 
-## 📋 Requirements
+## ✨ Fitur Utama
 
-### System Requirements
-- **OS**: Linux (Ubuntu 20.04+, Debian 11+, Kali Linux recommended)
-- **RAM**: Minimum 4GB (8GB+ recommended for full scans)
-- **Disk**: 10GB+ free space (for tools, wordlists, dependencies)
-- **Python**: 3.8 or higher
-- **Go**: 1.19 or higher
-- **Root/Sudo**: Required for installation and some tooling
+| # | Modul | Tools yang Digunakan |
+|---|-------|----------------------|
+| 1 | **Subdomain Enumeration** | Chaos API, `subfinder`, `assetfinder`, crt.sh (fallback) |
+| 2 | **Live Host Detection** | `dnsx` → `httpx` (status code, title, tech-detect), fallback probe Python murni |
+| 3 | **URL Crawl** | `katana` (active crawl), `waybackurls`, `gau` (historical) |
+| 4 | **URL Classification** | `gf` (9 bug class pattern) + regex tambahan (redirect, CORS/JSONP, host header, upload, API & auth endpoint) + Admin Panel Discovery |
+| 5 | **JS File Discovery** | Ekstraksi otomatis file `.js` dari hasil crawl |
+| 6 | **JS Secret Scan** | Regex key/secret, `trufflehog`, `SecretFinder` (opsional) |
+| 7 | **Nuclei Scans** | Full (critical/high/medium), CVE-focused, misconfiguration, exposed panel/service, + scan tech-aware otomatis (WordPress, Laravel, Jenkins, dll) |
+| 8 | **Subdomain Takeover** | `subzy` |
+| 9 | **Source Leak Quick Wins** | `.env`, `.git/HEAD`, swagger/OpenAPI, Next.js build ID, source map, dll (30-detik critical check) |
+| 9b | **Cloud Bucket Verification** | Deteksi & verifikasi S3 / GCS / Azure Blob yang terekspos |
+| 10 | **DNS & TLS Checks** | SPF, DMARC, Zone Transfer (AXFR), HSTS |
+| 11 | **HTML Report Generation** | Laporan dashboard per-domain, siap dibuka di browser |
 
-### Dependencies
-All dependencies are automatically installed via `install.sh`:
-- Python packages: rich, requests, pyyaml, urllib3, jinja2, uro, paramspider
-- System packages: python3, golang, git, curl, wget, jq, unzip, tor
-- Go tools: 25+ security tools from ProjectDiscovery and community
-- External: SecLists wordlists, Nuclei templates, Chromium browser
+**Fitur pendukung lain:**
+
+- 🧠 **WAF Auto-Detection** — otomatis menurunkan thread & rate limit saat WAF terdeteksi agar scan tidak terblokir.
+- 🤖 **Kontrol via Telegram Bot** (`/scan`, `/results`) — pantau & jalankan scan dari HP.
+- 🔄 **Update Tools** — perbarui seluruh tool ProjectDiscovery (`subfinder`, `dnsx`, `httpx`, `katana`, `nuclei`, `naabu`, `gowitness`) beserta template Nuclei langsung dari menu.
+- 🗂️ **Struktur output rapi** per-domain (`recon/<domain>/...`), mudah diintegrasikan ke tool lain.
+- 🧵 **Multi-threaded** probing & admin panel discovery.
+- 🛟 **Fallback otomatis** di setiap tahap bila tool eksternal tidak tersedia.
 
 ---
 
-## 🚀 Installation
+## 🧭 Arsitektur Pipeline
 
-### One-Line Installation
+```mermaid
+flowchart TD
+    A[1. Subdomain Enumeration<br/>Chaos + subfinder + assetfinder] --> B[2. Live Host Detection<br/>dnsx → httpx]
+    B --> C[3. URL Crawl<br/>katana + waybackurls + gau]
+    C --> D[4. URL Classification<br/>gf + regex + admin panels]
+    D --> E[5. JS File Discovery]
+    E --> F[6. JS Secret Scan<br/>regex + trufflehog + secretfinder]
+    F --> G[7. Nuclei Scans<br/>Full + CVE + Misconfig + Exposed]
+    G --> H[8. Subdomain Takeover<br/>subzy]
+    H --> I[9. Source Leak Quick Wins]
+    I --> J[9b. Cloud Bucket Verification]
+    J --> K[10. DNS & TLS Checks<br/>SPF/DMARC/AXFR/HSTS]
+    K --> L[11. HTML Report Generation]
+```
+
+---
+
+## 🧰 Prasyarat
+
+| Kebutuhan | Versi Minimum | Keterangan |
+|-----------|----------------|------------|
+| Python    | 3.9+           | Runtime utama |
+| Go        | 1.21+          | Diperlukan untuk meng-*install* tool ProjectDiscovery |
+| `dig`, `curl` | —          | Dipakai untuk cek DNS/TLS (biasanya sudah ada di Linux) |
+
+### Tool eksternal (wajib)
+
+Tool-tool berikut akan dideteksi otomatis oleh LostFuzzer. Jika tidak terpasang, modul terkait akan otomatis *fallback* atau *skip* dengan peringatan — scan tetap berjalan.
 
 ```bash
-git clone https://github.com/KaisarYetiandi/Lost.git && cd Lost && sudo bash install.sh
+# --- ProjectDiscovery suite ---
+go install -v github.com/projectdiscovery/subfinder/v2/cmd/subfinder@latest
+go install -v github.com/projectdiscovery/dnsx/cmd/dnsx@latest
+go install -v github.com/projectdiscovery/httpx/cmd/httpx@latest
+go install -v github.com/projectdiscovery/katana/cmd/katana@latest
+go install -v github.com/projectdiscovery/nuclei/v3/cmd/nuclei@latest
+go install -v github.com/projectdiscovery/naabu/v2/cmd/naabu@latest
+
+# --- URL harvesting ---
+go install -v github.com/tomnomnom/waybackurls@latest
+go install -v github.com/lc/gau/v2/cmd/gau@latest
+go install -v github.com/tomnomnom/assetfinder@latest
+
+# --- Classification & takeover ---
+go install -v github.com/tomnomnom/gf@latest
+go install -v github.com/LukaSikic/subzy@latest
+
+# --- Secret scanning ---
+go install -v github.com/trufflesecurity/trufflehog/v3@latest
+
+# --- Screenshot (opsional, dipakai NucleiScanner tech-aware) ---
+go install -v github.com/sensepost/gowitness@latest
 ```
-## 👤 Author
 
-- **Name**: KaisarYetiandi
-- **GitHub**: [github.com/KaisarYetiandi](https://github.com/KaisarYetiandi)
-- **Telegram**: [t.me/Darkness_Lock](https://t.me/Darkness_Lock)
+> 💡 Pastikan `$HOME/go/bin` sudah masuk `$PATH`:
+> ```bash
+> echo 'export PATH=$PATH:$HOME/go/bin' >> ~/.bashrc && source ~/.bashrc
+> ```
 
-## Support
+### Tool eksternal (opsional)
 
-<a href="https://buymeacoffee.com/KaisarYetiandi" target="_blank">
-  <img src="https://img.shields.io/badge/☕-Buy_me_a_coffee-orange?style=for-the-badge" />
-</a>
+- **`gf` patterns** — clone pattern bawaan agar step klasifikasi (XSS, SSRF, IDOR, dll) berfungsi:
+  ```bash
+  git clone https://github.com/1ndianl33t/Gf-Patterns ~/.gf
+  ```
+- **SecretFinder** — untuk pemindaian secret tambahan pada file JS:
+  ```bash
+  mkdir -p ~/tools && cd ~/tools
+  git clone https://github.com/m4ll0k/SecretFinder.git
+  pip install -r SecretFinder/requirements.txt
+  ```
+- **`ffuf`**, **`dalfox`**, **`sqlmap`** — dideteksi otomatis di `Config`, dapat ditambahkan untuk pengembangan fitur fuzzing/validasi lanjutan.
+
+---
+
+## 📦 Instalasi
+
+```bash
+# 1. Clone repository
+git clone https://github.com/<username>/LostFuzzer.git
+cd LostFuzzer
+
+# 2. (Disarankan) buat virtual environment
+python3 -m venv venv
+source venv/bin/activate
+
+# 3. Install dependensi Python
+pip install -r requirements.txt
+
+# 4. Jalankan
+python3 lostfuzzer.py
+```
+
+---
+
+## ⚙️ Konfigurasi
+
+Konfigurasi disimpan di `config.yaml` (dibuat otomatis di direktori kerja saat pertama kali dijalankan).
+
+| Key | Deskripsi | Default |
+|-----|-----------|---------|
+| `threads` | Jumlah thread paralel | `50` |
+| `timeout` | Timeout request (detik) | `30` |
+| `rate_limit` | Batas request/detik (otomatis turun jika WAF terdeteksi) | `100` |
+| `output_dir` | Direktori output hasil scan | `recon` |
+| `chaos_api_key` | API key [Chaos DNS (ProjectDiscovery)](https://chaos.projectdiscovery.io/) | *(ditanyakan saat init jika kosong)* |
+| `telegram_token` | Token Bot Telegram (opsional) | `""` |
+| `telegram_chat_id` | Chat ID tujuan notifikasi (opsional) | `""` |
+
+Variabel environment yang didukung:
+
+```bash
+export CHAOS_API_KEY="your-chaos-api-key"
+```
+
+---
+
+## 🚀 Cara Penggunaan
+
+### Mode interaktif (default)
+
+```bash
+python3 lostfuzzer.py
+```
+
+### Mode CLI langsung
+
+```bash
+# Scan satu domain, pipeline penuh (11 step)
+python3 lostfuzzer.py -d example.com
+
+# Scan banyak target dari file (satu domain per baris)
+python3 lostfuzzer.py -f targets.txt
+
+# Atur jumlah thread & direktori output
+python3 lostfuzzer.py -d example.com -t 100 -o hasil_scan
+
+# Jalankan tanpa banner ASCII
+python3 lostfuzzer.py -d example.com --no-banner
+
+# Paksa ke menu interaktif
+python3 lostfuzzer.py --interactive
+
+# Update semua tool ProjectDiscovery + template Nuclei
+python3 lostfuzzer.py --update-tools
+
+# Jalankan sebagai Telegram Bot
+python3 lostfuzzer.py --bot --telegram-token "123456:ABC-DEF" --telegram-chat-id "987654321"
+```
+
+### Daftar argumen lengkap
+
+| Argumen | Deskripsi |
+|---------|-----------|
+| `-d, --domain` | Target domain tunggal |
+| `-f, --file` | File berisi daftar target (satu per baris) |
+| `-o, --output` | Direktori output (default: `recon`) |
+| `-t, --threads` | Jumlah thread (default: `50`) |
+| `--fast` | Mode cepat, lewati historical URL dari `gau` |
+| `--no-banner` | Lewati tampilan banner ASCII |
+| `--interactive` | Paksa masuk ke menu interaktif |
+| `--bot` | Jalankan dalam mode Telegram Bot |
+| `--telegram-token` | Token Bot Telegram (wajib jika `--bot`) |
+| `--telegram-chat-id` | Chat ID Telegram (wajib jika `--bot`) |
+| `--update-tools` | Update seluruh tool ProjectDiscovery & template Nuclei, lalu keluar |
+
+---
+
+## 🖥️ Menu Interaktif
+
+```
+  [ 1] Full Auto Scan (11 steps)   Complete recon pipeline
+  [ 2] Subdomain Enum              Chaos + subfinder + assetfinder
+  [ 3] Live Host Detection         dnsx → httpx (status/title/tech)
+  [ 4] URL Crawl                   katana + waybackurls + gau
+  [ 5] URL Classification          gf patterns + regex + admin panels
+  [ 6] JS File Discovery           Extract .js files from URLs
+  [ 7] JS Secret Scan              regex + trufflehog + secretfinder
+  [ 8] Nuclei Scans (4 types)      Full + CVE + Misconfig + Exposed
+  [ 9] Subdomain Takeover          subzy check
+  [10] Source Leak Checks          30-sec Critical wins
+  [11] DNS/TLS Checks              SPF/DMARC/AXFR/HSTS
+  [12] Generate Report             HTML report
+  [13] Telegram Bot                Start Bot mode
+  [14] Update Tools                Update ProjectDiscovery tools + templates
+  [15] Exit                        Exit LostFuzzer
+```
+
+Menu `[2]`–`[12]` dapat dijalankan satu per satu secara manual (misalnya untuk mengulang satu step saja tanpa mengulang seluruh pipeline), selama file hasil step sebelumnya sudah tersedia di `recon/<domain>/`.
+
+---
+
+## 🤖 Mode Telegram Bot
+
+Jalankan bot lalu kirim perintah berikut dari chat Telegram:
+
+| Command | Fungsi |
+|---------|--------|
+| `/start` | Menampilkan bantuan & daftar command |
+| `/scan <domain>` | Menjalankan full scan 11 step untuk domain tersebut, dengan notifikasi progres real-time |
+| `/results <domain>` | Mengirim file laporan HTML hasil scan sebelumnya |
+
+Semua `info_line`, `success_line`, `warn_line`, `error_line`, dan `step_header` di terminal juga otomatis diteruskan sebagai notifikasi Telegram saat bot aktif.
+
+---
+
+## 📁 Struktur Output
+
+```
+recon/
+└── example.com/
+    ├── subdomains.txt
+    ├── live-hosts.txt
+    ├── urls.txt
+    ├── js_files.txt
+    ├── xss-candidates.txt
+    ├── ssrf-candidates.txt
+    ├── idor-candidates.txt
+    ├── sqli-candidates.txt
+    ├── redirect-candidates.txt
+    ├── lfi-candidates.txt
+    ├── rce-candidates.txt
+    ├── ssti-candidates.txt
+    ├── interesting-candidates.txt
+    ├── cors-jsonp-candidates.txt
+    ├── host-header-candidates.txt
+    ├── upload-candidates.txt
+    ├── api-endpoints.txt
+    ├── auth-endpoints.txt
+    ├── admin-panels.txt
+    ├── nuclei.txt
+    ├── nuclei-cves.txt
+    ├── nuclei-misconfig.txt
+    ├── nuclei-exposed.txt
+    ├── js-secrets.txt
+    ├── trufflehog-js.txt
+    ├── secretfinder.txt
+    ├── subzy.txt
+    ├── source-leaks.txt
+    ├── spf.txt
+    ├── dmarc.txt
+    ├── axfr.txt
+    ├── dns-issues.txt
+    ├── cloud-buckets.txt
+    └── reports/
+        └── report_example.com.html
+```
+
+---
+
+## 🩹 Troubleshooting
+
+| Masalah | Solusi |
+|---------|--------|
+| Tool muncul `fallback mode` saat init | Pastikan tool sudah ter-*install* dan `$HOME/go/bin` ada di `$PATH` |
+| `httpx`/`dnsx` tidak menghasilkan output | LostFuzzer otomatis mencoba 3 metode syntax berbeda; jika tetap gagal akan jatuh ke Python HTTP probe |
+| `gf` tidak mengklasifikasikan apa pun | Pastikan pattern sudah di-clone ke `~/.gf` |
+| Chaos API tidak mengembalikan subdomain | Periksa validitas `chaos_api_key` di `config.yaml` atau env `CHAOS_API_KEY` |
+| Scan terasa lambat tiba-tiba | Kemungkinan WAF terdeteksi — LostFuzzer otomatis menurunkan thread & rate limit (lihat log `WAF detected`) |
+| Bot Telegram tidak merespons | Pastikan token & chat ID benar, dan bot sudah di-`/start` terlebih dahulu di sisi Telegram |
+
+---
+
+## ⚖️ Disclaimer & Legal
+
+LostFuzzer dibuat **khusus untuk tujuan edukasi dan pengujian keamanan yang sah (authorized security testing)**, seperti program *bug bounty*, *penetration testing* berkontrak, atau pengujian terhadap aset milik sendiri.
+
+- Penulis **tidak bertanggung jawab** atas segala bentuk penyalahgunaan tool ini.
+- **Dilarang** menggunakan tool ini terhadap sistem/domain yang **tidak Anda miliki izin resminya**.
+- Selalu patuhi *scope* dan *rules of engagement* program bug bounty/pentest yang Anda ikuti.
+- Gunakan dengan bijak dan bertanggung jawab.
+
+---
+
+## 📄 Lisensi
+
+Didistribusikan di bawah **Lisensi MIT**. Lihat berkas `LICENSE` untuk detail lengkap.
+
+---
+
+<div align="center">
+
+Dibuat oleh **KaisarYetiandi** — Security Researcher · Bug Hunter · Tool Dev
+
+</div>
