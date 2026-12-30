@@ -1,6 +1,6 @@
 <div align="center">
 
-# LostFuzzer
+# Lost
 ![KaisarYetiandi](https://raw.githubusercontent.com/KaisarYetiandi/Lost/refs/heads/main/Lost.jpg)
 
 ### Automated DAST & Bug Bounty Recon Pipeline
