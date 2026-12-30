@@ -16,7 +16,7 @@
 
 ---
 
-**Apa itu LostFuzzer?** LostFuzzer adalah tool yang saya bangun untuk mengotomasi bagian membosankan dari bug bounty dan web pentesting. Daripada menjalankan belasan tool satu per satu secara manual, LostFuzzer merangkainya jadi satu pipeline sekuensial 11 langkah — cukup masukkan domain target, pilih modul (atau jalankan full auto scan), dan biarkan berjalan sendiri.
+**Apa itu Lost?** Lost adalah tool yang saya bangun untuk mengotomasi bagian membosankan dari bug bounty dan web pentesting. Daripada menjalankan belasan tool satu per satu secara manual, LostFuzzer merangkainya jadi satu pipeline sekuensial 11 langkah — cukup masukkan domain target, pilih modul (atau jalankan full auto scan), dan biarkan berjalan sendiri.
 
 Tool ini menangani subdomain enumeration, live host detection, crawling, klasifikasi URL per bug class, JS secret scanning, vulnerability scanning (Nuclei), subdomain takeover check, source leak quick wins, DNS/TLS audit, hingga laporan HTML — mulai dari awal sampai selesai dalam satu alur.
 
@@ -96,7 +96,7 @@ flowchart TD
 
 ### Tool eksternal (wajib)
 
-Tool-tool berikut akan dideteksi otomatis oleh LostFuzzer. Jika tidak terpasang, modul terkait akan otomatis *fallback* atau *skip* dengan peringatan — scan tetap berjalan.
+Tool-tool berikut akan dideteksi otomatis oleh Lost. Jika tidak terpasang, modul terkait akan otomatis *fallback* atau *skip* dengan peringatan — scan tetap berjalan.
 
 ```bash
 # --- ProjectDiscovery suite ---
