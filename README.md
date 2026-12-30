@@ -16,7 +16,7 @@
 
 ---
 
-**Apa itu Lost?** Lost adalah tool yang saya bangun untuk mengotomasi bagian membosankan dari bug bounty dan web pentesting. Daripada menjalankan belasan tool satu per satu secara manual, LostFuzzer merangkainya jadi satu pipeline sekuensial 11 langkah — cukup masukkan domain target, pilih modul (atau jalankan full auto scan), dan biarkan berjalan sendiri.
+**Apa itu Lost?** Lost adalah tool yang saya bangun untuk mengotomasi bagian membosankan dari bug bounty dan web pentesting. Daripada menjalankan belasan tool satu per satu secara manual, Lost merangkainya jadi satu pipeline sekuensial 11 langkah — cukup masukkan domain target, pilih modul (atau jalankan full auto scan), dan biarkan berjalan sendiri.
 
 Tool ini menangani subdomain enumeration, live host detection, crawling, klasifikasi URL per bug class, JS secret scanning, vulnerability scanning (Nuclei), subdomain takeover check, source leak quick wins, DNS/TLS audit, hingga laporan HTML — mulai dari awal sampai selesai dalam satu alur.
 
@@ -148,7 +148,7 @@ go install -v github.com/sensepost/gowitness@latest
 
 ```bash
 # 1. Clone repository
-git clone https://github.com/<username>/LostFuzzer.git
+git clone https://github.com/KaisarYetiandi/Lost.git
 cd LostFuzzer
 
 # 2. (Disarankan) buat virtual environment
@@ -159,7 +159,7 @@ source venv/bin/activate
 pip install -r requirements.txt
 
 # 4. Jalankan
-python3 lostfuzzer.py
+python3 lost.py
 ```
 
 ---
@@ -198,25 +198,25 @@ python3 lostfuzzer.py
 
 ```bash
 # Scan satu domain, pipeline penuh (11 step)
-python3 lostfuzzer.py -d example.com
+python3 lost.py -d example.com
 
 # Scan banyak target dari file (satu domain per baris)
-python3 lostfuzzer.py -f targets.txt
+python3 lost.py -f targets.txt
 
 # Atur jumlah thread & direktori output
-python3 lostfuzzer.py -d example.com -t 100 -o hasil_scan
+python3 lost.py -d example.com -t 100 -o hasil_scan
 
 # Jalankan tanpa banner ASCII
-python3 lostfuzzer.py -d example.com --no-banner
+python3 lost.py -d example.com --no-banner
 
 # Paksa ke menu interaktif
-python3 lostfuzzer.py --interactive
+python3 lost.py --interactive
 
 # Update semua tool ProjectDiscovery + template Nuclei
-python3 lostfuzzer.py --update-tools
+python3 lost.py --update-tools
 
 # Jalankan sebagai Telegram Bot
-python3 lostfuzzer.py --bot --telegram-token "123456:ABC-DEF" --telegram-chat-id "987654321"
+python3 lost.py --bot --telegram-token "123456:ABC-DEF" --telegram-chat-id "987654321"
 ```
 
 ### Daftar argumen lengkap
