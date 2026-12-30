@@ -334,7 +334,7 @@ recon/
 
 ## ⚖️ Disclaimer & Legal
 
-LostFuzzer dibuat **khusus untuk tujuan edukasi dan pengujian keamanan yang sah (authorized security testing)**, seperti program *bug bounty*, *penetration testing* berkontrak, atau pengujian terhadap aset milik sendiri.
+Lost dibuat **khusus untuk tujuan edukasi dan pengujian keamanan yang sah (authorized security testing)**, seperti program *bug bounty*, *penetration testing* berkontrak, atau pengujian terhadap aset milik sendiri.
 
 - Penulis **tidak bertanggung jawab** atas segala bentuk penyalahgunaan tool ini.
 - **Dilarang** menggunakan tool ini terhadap sistem/domain yang **tidak Anda miliki izin resminya**.
